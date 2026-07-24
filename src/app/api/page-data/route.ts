@@ -98,7 +98,7 @@ const projectsData = [
         title: "Quant Analytics Dashboard",
         subtitle: "Quantitative Market Intelligence Platform",
         duration: "2025",
-        github: "https://github.com/thepratik4",
+        github: "https://github.com/thepratik4/quant-stream-analytics",
         coverImage: "/images/projects/quant.png",
         description: "Data-driven quantitative analytics dashboard for market intelligence, pattern recognition, and investment signal generation.",
         highlights: [
