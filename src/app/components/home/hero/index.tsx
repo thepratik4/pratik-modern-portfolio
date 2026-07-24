@@ -145,7 +145,7 @@ function HeroSection() {
                                     <Github size={15} /> GitHub
                                 </a>
                                 <a
-                                    href="https://linkedin.com/in/pratik-bagul"
+                                    href="https://linkedin.com/in/pratik-bagul-2230a9256"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex items-center gap-1.5 text-white/50 hover:text-primary transition-colors duration-200 text-sm font-medium"
@@ -153,7 +153,9 @@ function HeroSection() {
                                     <Linkedin size={15} /> LinkedIn
                                 </a>
                                 <a
-                                    href="mailto:pratikthebagul@gmail.com"
+                                    href="https://mail.google.com/mail/?view=cm&fs=1&to=pratikthebagul@gmail.com"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     className="flex items-center gap-1.5 text-white/50 hover:text-primary transition-colors duration-200 text-sm font-medium"
                                 >
                                     <Mail size={15} /> Email

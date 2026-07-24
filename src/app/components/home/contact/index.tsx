@@ -1,7 +1,8 @@
 "use client";
 
-import { Mail, Phone, Linkedin, Github, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, Linkedin, Github, ArrowUpRight, Copy, Check } from "lucide-react";
 import { useInView } from "react-intersection-observer";
+import { useState } from "react";
 
 /* ── Contact Section ─────────────────────────────
    Full-width layout — no form.
@@ -10,6 +11,16 @@ import { useInView } from "react-intersection-observer";
 const Contact = (props: { contactdataNumber: string }) => {
     const { contactdataNumber } = props;
     const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
+    const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+
+    const handleCopy = (e: React.MouseEvent, value: string, index: number) => {
+        e.preventDefault();
+        e.stopPropagation();
+        navigator.clipboard.writeText(value).then(() => {
+            setCopiedIndex(index);
+            setTimeout(() => setCopiedIndex(null), 2000);
+        });
+    };
 
     const contactLinks = [
         {
@@ -19,6 +30,7 @@ const Contact = (props: { contactdataNumber: string }) => {
             href: "https://mail.google.com/mail/?view=cm&fs=1&to=pratikthebagul@gmail.com",
             newTab: true,
             desc: "Drop me a line anytime",
+            copyValue: "pratikthebagul@gmail.com",
         },
         {
             icon: <Phone size={24} strokeWidth={1.8} />,
@@ -27,6 +39,7 @@ const Contact = (props: { contactdataNumber: string }) => {
             href: "tel:+919028204140",
             newTab: false,
             desc: "Available Mon – Fri, 10am – 7pm IST",
+            copyValue: "+919028204140",
         },
         {
             icon: <Linkedin size={24} strokeWidth={1.8} />,
@@ -35,6 +48,7 @@ const Contact = (props: { contactdataNumber: string }) => {
             href: "https://www.linkedin.com/in/pratik-bagul-2230a9256/",
             newTab: true,
             desc: "Let's connect professionally",
+            copyValue: "https://www.linkedin.com/in/pratik-bagul-2230a9256/",
         },
         {
             icon: <Github size={24} strokeWidth={1.8} />,
@@ -43,6 +57,7 @@ const Contact = (props: { contactdataNumber: string }) => {
             href: "https://github.com/thepratik4",
             newTab: true,
             desc: "Check out my open-source work",
+            copyValue: "https://github.com/thepratik4",
         },
     ];
 
@@ -103,6 +118,19 @@ const Contact = (props: { contactdataNumber: string }) => {
                                         {link.desc}
                                     </p>
                                 </div>
+
+                                {/* Copy button */}
+                                <button
+                                    onClick={(e) => handleCopy(e, link.copyValue, i)}
+                                    title="Copy"
+                                    className="absolute bottom-4 right-4 flex items-center gap-1 text-secondary/30 dark:text-white/25 hover:text-primary transition-colors duration-200 cursor-pointer"
+                                >
+                                    {copiedIndex === i ? (
+                                        <Check size={14} className="text-primary" />
+                                    ) : (
+                                        <Copy size={14} />
+                                    )}
+                                </button>
                             </a>
                         ))}
                     </div>
