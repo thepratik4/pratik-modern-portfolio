@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
+import Image from "next/image";
 
 /* ── Experience Timeline Section ─────────────────
    Replaces the Studiova Portfolio/Swiper section.
@@ -78,7 +79,18 @@ function ExperienceCard({ exp, index, inView }: { exp: any; index: number; inVie
                 {/* Header row */}
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-5">
                     <div>
-                        <div className="flex items-center gap-3 mb-1">
+                        <div className="flex items-center gap-3 mb-1.5 flex-wrap">
+                            {exp.logo && (
+                                <div className="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-xs border border-secondary/10 dark:border-white/15 flex-shrink-0 overflow-hidden">
+                                    <Image
+                                        src={exp.logo}
+                                        alt={`${exp.company} Logo`}
+                                        width={40}
+                                        height={40}
+                                        className="object-contain w-full h-full"
+                                    />
+                                </div>
+                            )}
                             <h3 className="text-xl md:text-2xl font-bold text-secondary dark:text-white">
                                 {exp.company}
                             </h3>

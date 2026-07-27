@@ -44,6 +44,7 @@ const experienceData = [
     {
         id: 1,
         company: "Wolters Kluwer",
+        logo: "/images/logo/b84faec70ea27936d81ce0beec47c804.png",
         role: "Software Development Engineer Intern",
         duration: "Jan 2026 – Jun 2026",
         location: "Pune, Maharashtra, India",
